@@ -1,0 +1,124 @@
+# Field schema for the EarthRISE Solution Concept Note.
+# Every [bracketed] field of the form, plus the trailing elements (scoring sheet,
+# tier, goals). scripts/concept_note.py reads this file — keep ids stable.
+#
+# kind:      text | list | choice | multi | loe | approach | signoff
+# required:  true = must be filled before the note can be marked complete
+# ask:       the single question to ask when the field is still empty
+# cues:      phrases in chat or documents that signal content for this field
+version: 1.0
+
+sections:
+  - id: header
+    title: Header
+    fields:
+      - {id: title, label: "Solution Concept Title", kind: text, required: true,
+         ask: "What is the working title for this solution concept?",
+         cues: [title, "we're calling it", project name, concept name]}
+      - {id: science_lead, label: "Proposed Science Lead", kind: text, required: true,
+         ask: "Who is the proposed Science Lead?",
+         cues: [science lead, PI, lead scientist]}
+      - {id: solution_manager, label: "Proposed Solution Manager", kind: text, required: true,
+         ask: "Who is the proposed Solution Manager?",
+         cues: [solution manager, project manager, SM]}
+      - {id: additional_team, label: "Additional Proposed Solution Team", kind: list, required: false,
+         ask: "Who else is on the proposed team (name + role)?",
+         cues: [team, co-I, support, developer, analyst]}
+      - {id: date_submitted, label: "Date Submitted", kind: text, required: true,
+         ask: "What submission date should go on the note (YYYY-MM-DD)?",
+         cues: [submit, due, deadline]}
+      - {id: reviewed_by, label: "Reviewed by", kind: list, required: false,
+         ask: "Who has reviewed this draft so far?",
+         cues: [reviewed, feedback from, looked at]}
+      - {id: approvals, label: "Approved by", kind: signoff, required: false,
+         ask: "Has any point of contact signed off yet (role + date)?",
+         cues: [approved, signed off, checked off, green light]}
+      - {id: tier_recommendation, label: "Tier Recommendation", kind: choice, options: ["1", "2", "3"], required: true,
+         ask: "Which approval tier do you recommend (1, 2, or 3)? I can propose one from the scope.",
+         cues: [tier]}
+      - {id: center_check, label: "Center(s) Check", kind: text, required: true,
+         ask: "How are the relevant NASA Centers and stakeholders aware of and in agreement with this concept?",
+         cues: [center, MSFC, GSFC, JPL, LaRC, ARC, coordination, aware, agreement, initiated by]}
+
+  - id: alignment
+    title: Primary EarthRISE Goal(s) & Objective(s)
+    fields:
+      - {id: objectives, label: "Primary EarthRISE Goal(s) & Objective(s)", kind: multi,
+         options_ref: references/earthrise-goals.yaml, required: true,
+         ask: "Which EarthRISE objectives does this support? I'll propose matches from what you've described.",
+         cues: [objective, goal, SLTTP, tribal, private sector, PSE, workforce, Developers Academy, cross-program, time-to-maturity]}
+
+  - id: summary
+    title: Concept Summary
+    note: "Concept summary should be 1-3 pages in length and address all the areas below."
+    fields:
+      - {id: problem_need, label: "Problem/Need", kind: text, required: true,
+         ask: "What is the problem or need, who has it, and what happens if it isn't addressed?",
+         cues: [problem, need, gap, challenge, risk, without, barrier, assumption]}
+      - {id: tasks, label: "Tasks", kind: list, required: true,
+         ask: "What will EarthRISE (vs. partners) actually do? List the main tasks.",
+         cues: [task, we will, EarthRISE will, lead, support, conduct, develop]}
+      - {id: source, label: "Source", kind: text, required: true,
+         ask: "Where did this concept originate (program office, partner request, EA/ESD program, solicitation)?",
+         cues: [initiated, requested by, came from, sourced, program office, solicitation]}
+      - {id: outcomes_impact, label: "Opportunity/Anticipated Outcomes and Impact", kind: list, required: true,
+         ask: "What outcomes and impact do you expect? Anything measurable?",
+         cues: [outcome, impact, deliverable, result, adoption, ROI, measurable]}
+      - {id: approach, label: "Proposed Approach", kind: approach, required: true,
+         default_headings: ["User Discovery and Problem Scoping", "Solution Co-Development", "Stakeholder Coordination and Partnership Development", "Capacity Building and Technical Workshops", "Use Case Development and Demonstration"],
+         ask: "How will the work be done? I'll organize it under the standard approach headings.",
+         cues: [approach, method, workshop, focus group, co-development, prototype, use case, phase]}
+      - {id: internal_partners, label: "Internal (NASA) Partners and Stakeholders", kind: list, required: true,
+         ask: "Which NASA programs/offices are partners or stakeholders?",
+         cues: [ODSI, NSITE, CSDA, ESDS, Earthdata, Disasters, Earth Action, EA program, Center, DAAC]}
+      - {id: tier_explanation, label: "Explanation for recommended TIER for approval authority", kind: text, required: true,
+         ask: "Why that tier? (e.g. number of NASA programs, external stakeholders, budget/LOE)",
+         cues: [tier, because, cross-program, approval authority]}
+      - {id: external_stakeholders, label: "Stakeholder(s) (External)", kind: list, required: true,
+         ask: "Who are the external stakeholders (agencies, states, tribes, companies, NGOs)? Placeholders are fine if not yet confirmed.",
+         cues: [state, county, tribe, tribal, agency, USFS, FEMA, USDA, company, NGO, university, partner]}
+      - {id: intended_users, label: "Intended Users / Beneficiaries", kind: list, required: true,
+         ask: "Who are the intended end users / beneficiaries?",
+         cues: [user, end-user, beneficiary, decision-maker, community, practitioner]}
+      - {id: scope_geography, label: "Scope/Scale/Geography", kind: text, required: true,
+         ask: "What is the geographic scope and scale (AOI, CONUS, region, pilot sites)?",
+         cues: [CONUS, AOI, region, state, county, global, pilot, site, scale]}
+      - {id: loe, label: "Anticipated LOE (level and type of effort)", kind: loe, required: true,
+         default_teams: ["EarthRISE / Data Science", "EarthRISE / Science Team", "EarthRISE / GIT", "EarthRISE / EIA", "EarthRISE / Communications Documentation Support", "EarthRISE / Solution coordination Support"],
+         ask: "Roughly how much effort (FTE) per team, and what does each team do?",
+         cues: [FTE, LOE, effort, staffing, hours, person]}
+      - {id: timeframe, label: "Expected/Desired timeframe", kind: text, required: true,
+         ask: "What is the expected timeframe (months, start/end)?",
+         cues: [months, year, timeline, start, end, FY, quarter]}
+      - {id: additional_considerations, label: "Additional Considerations (optional)", kind: list, required: false,
+         ask: "Any economic-impact, social-science, data-governance, or risk considerations to note?",
+         cues: [economic, EIA, ROI, social science, equity, risk, sovereignty, governance]}
+      - {id: references, label: "References", kind: list, required: false,
+         ask: "Any references to cite (papers, toolkits, prior reports)?",
+         cues: [doi, et al, reference, citation, report, toolkit]}
+
+# Concept Decision Support Tool — each sub-criterion scored 1-5, criterion score = mean,
+# total = weighted sum. Computed by scripts/concept_note.py (never by hand).
+scoring:
+  - id: c1
+    title: "1. Mission & Strategic Fit"
+    weight: 0.30
+    items:
+      - {id: 1a, label: "Alignment with EA/ESD Priorities", descriptor: "Directly addresses one or more EA priority areas; sourced from EA or ESD programs"}
+      - {id: 1b, label: "Relevance to EarthRISE Mission", descriptor: "How well does the opportunity advance EarthRISE's vision and goals?"}
+  - id: c2
+    title: "2. Technical Capacity, Feasibility & Stakeholder Readiness"
+    weight: 0.40
+    items:
+      - {id: 2a, label: "Human/Financial Capacity", descriptor: "Do EarthRISE & partners have resources to implement the solution?"}
+      - {id: 2b, label: "Feasibility", descriptor: "Are technologies, data, and expertise available?"}
+      - {id: 2c, label: "Stakeholder Readiness", descriptor: "Are partners prepared and willing?"}
+  - id: c3
+    title: "3. EarthRISE Key Selection Criteria"
+    weight: 0.30
+    items:
+      - {id: 3a, label: "Potential for Impact", descriptor: "scientific, economic, policy, etc.: 1 = minimal -> 5 = transformational"}
+      - {id: 3b, label: "Use of NASA Assets", descriptor: "1 = little/no -> 5 = strong, unique reliance"}
+      - {id: 3c, label: "Ability to Communicate NASA ESD Work Broadly", descriptor: "1 = limited visibility -> 5 = high-profile, scalable"}
+      - {id: 3d, label: "Geographic Location & Scale", descriptor: "1 = narrow, low significance -> 5 = strategic/scalable relevance"}
+      - {id: 3e, label: "Organization Type", descriptor: "1 = low strategic relevance -> 5 = high-value partner (underserved community, strategic org, high-capacity leader)"}

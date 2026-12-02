@@ -1,0 +1,12 @@
+# Points of contact who check off the concept note (role + date).
+# Roles only — fill names in your project copy, never in this public repo.
+# The program approver signs last ("ready for leadership").
+roster:
+  - {role: "Program approver (ready for leadership)", final: true}
+  - {role: "Social science"}
+  - {role: "Data science"}
+  - {role: "Economic impact"}
+  - {role: "Science lead reviewer"}
+  - {role: "Science reviewer"}
+  - {role: "Solution management"}
+  - {role: "Program partnerships"}

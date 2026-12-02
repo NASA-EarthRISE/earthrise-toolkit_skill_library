@@ -1,0 +1,36 @@
+# EarthRISE skill manifest
+id: solution-concept-note
+title: Solution Concept Note Builder
+domain: Solution_Management
+version: 0.1.0
+owner: "@MayerT1"
+maintainers:
+  - "@MayerT1"
+status: draft
+summary: Listens across a Claude Project chat and dropped docs, fills every field of the EarthRISE Solution Concept Note plus the decision-support score, asks for gaps, and renders the finished note.
+tags: [concept-note, scoping, intake, tier, decision-support, solution-management, claude-project]
+
+inputs:
+  - type: partner.request
+    description: Partner need, decision, AOI, deadline, or forwarded request text.
+  - type: report.md
+    description: Supporting documents dropped into the Project (proposals, notes, emails, prior drafts).
+  - type: project.plan
+    description: Optional solution-profile.yaml from sco-toolkit-orchestrator, mapped into the note.
+outputs:
+  - type: project.plan
+    description: concept-note.md in the EarthRISE Solution Concept Note form, with LOE, timeframe, tier, and weighted decision-support score; state kept in concept-note-state.yaml.
+  - type: issue.list
+    description: Open items — missing required fields, draft fields to confirm, unscored criteria, pending PoC sign-offs.
+
+composes_with:
+  upstream: [sco-toolkit-orchestrator, sco-04-stakeholder-mapping, sco-05-needs-assessment]
+  downstream: [sco-01-designing-for-impact, sco-03-economic-impact-assessment, sco-10-implementation-monitoring-plan, partner-status-brief]
+
+requires: ["python>=3.10", "pyyaml"]
+data_sensitivity: internal
+
+verification:
+  reviewers: []
+  last_reviewed: null
+  review_due: null
