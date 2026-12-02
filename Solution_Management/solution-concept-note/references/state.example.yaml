@@ -1,0 +1,89 @@
+# Worked example: the CSDA Foundation Model user-research concept, part-filled.
+# Header people are left empty on purpose (the note was still [TBD] there).
+meta: {schema_version: 1.0, last_updated: "2026-12-02", status: in-progress}
+fields:
+  title: {value: null, source: null, status: empty}
+  science_lead: {value: null, source: null, status: empty}
+  solution_manager: {value: null, source: null, status: empty}
+  additional_team: {value: null, source: null, status: empty}
+  date_submitted: {value: null, source: null, status: empty}
+  reviewed_by: {value: null, source: null, status: empty}
+  approvals: {value: [], source: null, status: empty}
+  tier_recommendation: {value: "2", source: "DOC:concept-note-draft.md", status: confirmed}
+  center_check:
+    value: "This concept was initiated through the NASA ODSI program office. The pilot aligns with ongoing EarthRISE Data Science and Earth Action Geo-AI collaboration. As the work plan is developed, coordination with relevant NASA Centers and Earth Science teams (e.g., Earthdata and CSDA activities) will be pursued to support implementation and scalability."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  objectives: {value: ["1.1", "1.2", "1.5", "2.1", "2.3"], source: "DOC:concept-note-draft.md", status: confirmed}
+  problem_need:
+    value: "ODSI is considering a Commercial Satellite Data Acquisition (CSDA) Foundation Model and supporting agentic tooling to improve access to commercial EO data. Its success depends on unvalidated assumptions about how diverse federal, SLTT, academic, and private users access data, integrate it into decisions, and adopt AI products. Without a structured process to understand these contexts, technical solutions may not fit operational constraints, limiting adoption. EarthRISE will apply solution co-development (West et al. 2026) to identify, test, and refine those assumptions and translate them into design constraints, prioritized use cases, UI/UX requirements, and implementation pathways."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  tasks:
+    value:
+      - "Conduct user focus groups (with NSITE and Earth Action Themes/Programs) to define the operational problem space and requirements, and sub-select representative candidate end-users."
+      - "Design and run pre- and post- user workshops and capacity-building activities with those end-users to inform design, fit-for-purpose, and adoption."
+      - "Co-develop agentic AI workflows and user-centered UI/UX concepts with ODSI that make the model usable by non-technical users."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  source: {value: null, source: null, status: empty}
+  outcomes_impact:
+    value:
+      - "A user-driven pathway for the CSDA Foundation Model, delivered through agentic decision-support tooling, that keeps technical development aligned with real-world applications."
+      - "Focus groups, surveys, and stakeholder assessments across federal, state, Tribal, academic, private sector, and partner organizations."
+      - "Pre- and post- end-user workshops and joint technical planning workshops with ODSI."
+      - "Documented cross-theme use cases with quantifiable (economic-lens) impact."
+      - "Stakeholder requirements translated into actionable technical guidance."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  approach:
+    value:
+      - {heading: "User Discovery and Problem Scoping", text: "Interviews, surveys, focus groups, and workshops with NSITE across sectors, synthesized into user requirements."}
+      - {heading: "Solution Co-Development", text: "Structured co-development framework with iterative user feedback throughout."}
+      - {heading: "Stakeholder Coordination and Partnership Development", text: "Coordinate ODSI, Earth Action programs, partners, and end users to maximize alignment and reduce duplication."}
+      - {heading: "Capacity Building and Technical Workshops", text: "User workshops before design; technical workshops after to support adoption into product design."}
+      - {heading: "Use Case Development and Demonstration", text: "Identify, prioritize, and demonstrate representative use cases; capture impact stories and testimonials."}
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  internal_partners: {value: ["EarthRISE", "ODSI", "NSITE", "CSDA", "AMT Digital Twins", "NASA Disasters"], source: "DOC:concept-note-draft.md", status: draft}
+  tier_explanation:
+    value: "Tier 2: coordinated collaboration across multiple NASA programs (EarthRISE, ODSI, NSITE, CSDA) while directly supporting external stakeholder needs."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  external_stakeholders: {value: null, source: null, status: empty}
+  intended_users: {value: ["EO community", "Specific end-users to be defined through the outlined activities"], source: "DOC:concept-note-draft.md", status: confirmed}
+  scope_geography: {value: "CONUS-centric foundation model with cross-theme agentic tooling; specific use cases TBD.", source: "DOC:concept-note-draft.md", status: confirmed}
+  loe:
+    value:
+      - {team: "EarthRISE / Data Science", fte: 1.0, description: "Lead cross-program collaboration and facilitation from a technical and user focus"}
+      - {team: "EarthRISE / Science Team", fte: 3.0, description: "Develop use case and application approaches"}
+      - {team: "EarthRISE / GIT", fte: 1.2, description: "Agentic UI/UX tooling and infrastructure support"}
+      - {team: "EarthRISE / EIA", fte: 0.75, description: "Integration of EIA aspects"}
+      - {team: "EarthRISE / Communications Documentation Support", fte: 2.0, description: "UI/UX branding support for agentic tooling"}
+      - {team: "EarthRISE / Solution coordination Support", fte: 3.0, description: "Lead stakeholder engagement and workshop scoping/execution"}
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  timeframe: {value: "14 months", source: "DOC:concept-note-draft.md", status: confirmed}
+  additional_considerations:
+    value:
+      - "Economic: build cross-cutting EIA tooling into the agentic workflow; evaluate workshop impact and FM/tooling ROI; long-term designed value study."
+      - "Social science: co-development and stakeholder mapping in design, and evaluation of the rollout."
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+  references:
+    value: ["West, D., et al. (2026). The NASA Earth Action Solution Co-Development Toolkit. Zenodo. https://doi.org/10.5281/zenodo.19866469"]
+    source: "DOC:concept-note-draft.md"
+    status: confirmed
+scores:
+  1a: {score: 2, explanation: null, source: USER}
+  1b: {score: 5, explanation: null, source: USER}
+  2a: {score: 3, explanation: "Cannot control ESDS/ODSI buy-in and capacity; program pressure may change priorities.", source: USER}
+  2b: {score: 4, explanation: null, source: USER}
+  2c: {score: 1, explanation: "ODSI navigating authority to proceed on new FMs; downstream SLTTP uptake uncertain.", source: USER}
+  3a: {score: 5, explanation: null, source: USER}
+  3b: {score: 4, explanation: null, source: USER}
+  3c: {score: 4, explanation: null, source: USER}
+  3d: {score: 5, explanation: null, source: USER}
+  3e: {score: 5, explanation: null, source: USER}
+open_items:
+  - "Tier Reference Chart: attach the current chart to confirm the Tier 2 recommendation."

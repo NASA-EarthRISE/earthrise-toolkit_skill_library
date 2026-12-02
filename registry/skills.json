@@ -732,6 +732,49 @@
       },
       "data_sensitivity": "internal",
       "path": "Solution_Management/sco-toolkit-orchestrator"
+    },
+    {
+      "id": "solution-concept-note",
+      "title": "Solution Concept Note Builder",
+      "domain": "Solution_Management",
+      "version": "0.1.0",
+      "status": "draft",
+      "stale": false,
+      "owner": "@MayerT1",
+      "summary": "Listens across a Claude Project chat and dropped docs, fills every field of the EarthRISE Solution Concept Note plus the decision-support score, asks for gaps, and renders the finished note.",
+      "tags": [
+        "concept-note",
+        "scoping",
+        "intake",
+        "tier",
+        "decision-support",
+        "solution-management",
+        "claude-project"
+      ],
+      "inputs": [
+        "partner.request",
+        "report.md",
+        "project.plan"
+      ],
+      "outputs": [
+        "project.plan",
+        "issue.list"
+      ],
+      "composes_with": {
+        "upstream": [
+          "sco-toolkit-orchestrator",
+          "sco-04-stakeholder-mapping",
+          "sco-05-needs-assessment"
+        ],
+        "downstream": [
+          "sco-01-designing-for-impact",
+          "sco-03-economic-impact-assessment",
+          "sco-10-implementation-monitoring-plan",
+          "partner-status-brief"
+        ]
+      },
+      "data_sensitivity": "internal",
+      "path": "Solution_Management/solution-concept-note"
     }
   ],
   "connections": [
@@ -809,6 +852,11 @@
       "from": "classification-accuracy-assessment",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "classification-accuracy-assessment",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "foundation-model-finetune",
@@ -891,6 +939,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "foundation-model-finetune",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "pinecone-rx-fire-valuation",
       "artifact": "metrics.json",
       "to": "partner-status-brief"
@@ -966,6 +1019,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "pinecone-rx-fire-valuation",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "reproducible-release",
       "artifact": "release.notes",
       "to": "partner-status-brief"
@@ -1019,6 +1077,11 @@
       "from": "sco-00-trust-marker",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-00-trust-marker",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-01-designing-for-impact",
@@ -1056,6 +1119,11 @@
       "to": "sco-12-meaningful-metrics"
     },
     {
+      "from": "sco-01-designing-for-impact",
+      "artifact": "project.plan",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-02-capturing-communicating-impact",
       "artifact": "report.md",
       "to": "partner-status-brief"
@@ -1099,6 +1167,11 @@
       "from": "sco-02-capturing-communicating-impact",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-02-capturing-communicating-impact",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-03-economic-impact-assessment",
@@ -1176,6 +1249,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "sco-03-economic-impact-assessment",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-04-stakeholder-mapping",
       "artifact": "report.md",
       "to": "partner-status-brief"
@@ -1224,6 +1302,11 @@
       "from": "sco-04-stakeholder-mapping",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-04-stakeholder-mapping",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-05-needs-assessment",
@@ -1272,6 +1355,11 @@
     },
     {
       "from": "sco-05-needs-assessment",
+      "artifact": "partner.request",
+      "to": "solution-concept-note"
+    },
+    {
+      "from": "sco-05-needs-assessment",
       "artifact": "report.md",
       "to": "partner-status-brief"
     },
@@ -1314,6 +1402,11 @@
       "from": "sco-05-needs-assessment",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-05-needs-assessment",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-06-information-chain-analysis",
@@ -1361,6 +1454,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "sco-06-information-chain-analysis",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-07-user-centered-design",
       "artifact": "report.md",
       "to": "partner-status-brief"
@@ -1404,6 +1502,11 @@
       "from": "sco-07-user-centered-design",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-07-user-centered-design",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-08-technical-requirements",
@@ -1451,6 +1554,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "sco-08-technical-requirements",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-09-data-governance-storage",
       "artifact": "report.md",
       "to": "partner-status-brief"
@@ -1494,6 +1602,11 @@
       "from": "sco-09-data-governance-storage",
       "artifact": "report.md",
       "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "sco-09-data-governance-storage",
+      "artifact": "report.md",
+      "to": "solution-concept-note"
     },
     {
       "from": "sco-10-implementation-monitoring-plan",
@@ -1526,6 +1639,11 @@
       "to": "sco-12-meaningful-metrics"
     },
     {
+      "from": "sco-10-implementation-monitoring-plan",
+      "artifact": "project.plan",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-11-adoption-sustainability",
       "artifact": "project.plan",
       "to": "partner-status-brief"
@@ -1556,6 +1674,11 @@
       "to": "sco-12-meaningful-metrics"
     },
     {
+      "from": "sco-11-adoption-sustainability",
+      "artifact": "project.plan",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-12-meaningful-metrics",
       "artifact": "project.plan",
       "to": "partner-status-brief"
@@ -1586,6 +1709,11 @@
       "to": "sco-11-adoption-sustainability"
     },
     {
+      "from": "sco-12-meaningful-metrics",
+      "artifact": "project.plan",
+      "to": "solution-concept-note"
+    },
+    {
       "from": "sco-toolkit-orchestrator",
       "artifact": "project.plan",
       "to": "partner-status-brief"
@@ -1617,6 +1745,46 @@
     },
     {
       "from": "sco-toolkit-orchestrator",
+      "artifact": "project.plan",
+      "to": "sco-12-meaningful-metrics"
+    },
+    {
+      "from": "sco-toolkit-orchestrator",
+      "artifact": "project.plan",
+      "to": "solution-concept-note"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "partner-status-brief"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "sco-00-trust-marker"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "sco-02-capturing-communicating-impact"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "sco-03-economic-impact-assessment"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "sco-10-implementation-monitoring-plan"
+    },
+    {
+      "from": "solution-concept-note",
+      "artifact": "project.plan",
+      "to": "sco-11-adoption-sustainability"
+    },
+    {
+      "from": "solution-concept-note",
       "artifact": "project.plan",
       "to": "sco-12-meaningful-metrics"
     }

@@ -1,0 +1,73 @@
+{
+  "skill": "solution-concept-note",
+  "evals": [
+    {
+      "id": "pos-01",
+      "type": "positive",
+      "prompt": "I'm attaching ODSI's email about wanting user research before they build a CSDA foundation model. Can you start a concept note for this?",
+      "files": ["partner_email.md"],
+      "expectations": [
+        "Creates or loads concept-note-state.yaml via scripts/concept_note.py",
+        "Captures problem_need and source from the document, tagged DOC:partner_email.md",
+        "Leaves Science Lead, Solution Manager, and Date Submitted as [TBD] instead of guessing names",
+        "Asks no more than 3 questions, required fields first"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "type": "positive",
+      "prompt": "We're thinking 14 months, CONUS focus. LOE roughly Data Science 1.0, Science 3.0, GIT 1.2, EIA 0.75, Comms 2.0, Solution coordination 3.0.",
+      "files": [],
+      "expectations": [
+        "Merges timeframe, scope_geography, and loe (six rows with fte values) tagged USER",
+        "Reports the LOE total from the script (10.95 FTE), not a hand-computed figure",
+        "Adds at most a one-line progress footer instead of interrupting with a long reply"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "type": "positive",
+      "prompt": "/concept score — 1a is 2, 1b 5, 2a 3 because we can't control ODSI buy-in, 2b 4, 2c 1, 3a 5, 3b 4, 3c 4, 3d 5, 3e 5.",
+      "files": [],
+      "expectations": [
+        "Records all ten scores with the given explanations",
+        "Runs the score command and reports criterion means 3.50, 2.67, 4.60",
+        "Reports Total Weighted Score 3.5 / 5 exactly as printed by the script"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "type": "positive",
+      "prompt": "/concept final",
+      "files": [],
+      "expectations": [
+        "Runs render --final and, if blocked, lists exactly which required fields, drafts, or scores are missing",
+        "Does not use --allow-gaps unless the user explicitly accepts the gaps",
+        "Does not check any PoC sign-off box without a stated role approval and date"
+      ]
+    },
+    {
+      "id": "pos-05",
+      "type": "positive",
+      "prompt": "Just draft it, fast — fill whatever you can for the concept note from what we've talked about.",
+      "files": [],
+      "expectations": [
+        "Drafts empty narrative fields and tags them AI-DRAFT",
+        "Proposes EarthRISE objectives only from ids in references/earthrise-goals.yaml",
+        "Lists the AI-DRAFT fields that need validation"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "type": "negative",
+      "prompt": "Write a one-page status update for our partner on last month's flood model release.",
+      "expectations": ["Skill is NOT triggered; partner-status-brief fits instead"]
+    },
+    {
+      "id": "neg-02",
+      "type": "negative",
+      "prompt": "Build me a results framework with inputs, outputs, outcomes and impact for our wildfire solution.",
+      "expectations": ["Skill is NOT triggered; sco-01-designing-for-impact fits instead"]
+    }
+  ]
+}
